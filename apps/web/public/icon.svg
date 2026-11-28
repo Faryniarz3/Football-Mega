@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0b0f14"/>
+  <ellipse cx="256" cy="256" rx="170" ry="105" fill="#16a34a" transform="rotate(-35 256 256)"/>
+  <g stroke="#f8fafc" stroke-width="14" stroke-linecap="round" transform="rotate(-35 256 256)">
+    <line x1="196" y1="256" x2="316" y2="256"/>
+    <line x1="216" y1="236" x2="216" y2="276"/><line x1="241" y1="236" x2="241" y2="276"/>
+    <line x1="266" y1="236" x2="266" y2="276"/><line x1="291" y1="236" x2="291" y2="276"/>
+  </g>
+</svg>

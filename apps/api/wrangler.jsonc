@@ -1,0 +1,25 @@
+{
+  // One Worker serves BOTH the phone app (static files from apps/web/dist)
+  // and the API under /api/*. Same origin = no CORS, one deploy.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "football-mega",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "football-mega",
+      // Filled in during setup: `npx wrangler d1 create football-mega` prints this ID.
+      "database_id": "REPLACE_AFTER_D1_CREATE",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // Secrets (never committed) - set with `npx wrangler secret put <NAME>`:
+  //   CREDENTIALS_KEY  base64 32-byte key used to encrypt stored platform logins
+}

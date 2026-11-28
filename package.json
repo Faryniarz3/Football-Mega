@@ -1,0 +1,25 @@
+{
+  "name": "football-mega",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "build": "pnpm --filter @fm/web build",
+    "dev:web": "pnpm --filter @fm/web dev",
+    "dev:api": "pnpm --filter @fm/api dev",
+    "deploy": "pnpm build && pnpm --filter @fm/api deploy",
+    "format": "prettier --write .",
+    "check": "pnpm typecheck && pnpm test && pnpm build",
+    "token:create": "node scripts/create-token.mjs"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  },
+  "packageManager": "pnpm@12.21.0"
+}
