@@ -1,5 +1,6 @@
 import { APP } from "@fm/core";
 import { useState } from "react";
+import { Matchups } from "./screens/Matchups";
 import { Placeholder } from "./screens/Placeholder";
 import { Settings } from "./screens/Settings";
 
@@ -14,12 +15,7 @@ export function App() {
         <h1>{APP.name}</h1>
       </header>
       <main>
-        {tab === "Matchups" && (
-          <Placeholder
-            title="Matchups"
-            note="Sleeper, ESPN and Yahoo matchups arrive in Phase 1."
-          />
-        )}
+        {tab === "Matchups" && <Matchups />}
         {tab === "Bets" && (
           <Placeholder title="Bets" note="Bet slip import + live leg tracking arrive in Phase 3." />
         )}

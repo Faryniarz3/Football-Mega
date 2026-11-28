@@ -10,10 +10,17 @@ export interface FantasyProvider<TConfig = unknown, TCredentials = unknown> {
   displayName: string;
   /** Whether a connection needs stored secrets (cookies/tokens) or only public config. */
   requiresCredentials: boolean;
-  /** Validate user-supplied config before it is saved. Throws ProviderError on bad input. */
-  parseConfig(input: unknown): TConfig;
+  /**
+   * Validate user-supplied config when a connection is created, resolving anything
+   * that needs a lookup (e.g. Sleeper username -> user id). Throws ProviderError("bad_config").
+   */
+  resolveConfig(input: unknown, fetch: FetchLike): Promise<TConfig>;
   listLeagues(ctx: ProviderContext<TConfig, TCredentials>): Promise<FantasyLeague[]>;
-  getMatchups(ctx: ProviderContext<TConfig, TCredentials>, week: number): Promise<FantasyMatchup[]>;
+  /** Matchups for every league on this connection. `week` omitted = the platform's current week. */
+  getMatchups(
+    ctx: ProviderContext<TConfig, TCredentials>,
+    week?: number,
+  ): Promise<FantasyMatchup[]>;
 }
 
 export interface ProviderContext<TConfig, TCredentials> {

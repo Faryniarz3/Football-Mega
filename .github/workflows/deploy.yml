@@ -1,0 +1,81 @@
+name: Deploy
+# Deploys to Cloudflare on every push to main, plus once a day to refresh the player table.
+# Does nothing (and stays green) until the CLOUDFLARE_API_TOKEN repo secret exists.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 10 * * *" # daily ~10:17 UTC: rebuild player table from Sleeper
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Optional. Only needed if the token can see more than one Cloudflare account.
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Passphrase (16+ chars) you type into the app once per device to sign it in.
+      SETUP_CODE: ${{ secrets.SETUP_CODE }}
+    steps:
+      - id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN secret not set - skipping deploy"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.gate.outputs.enabled == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck + tests
+        if: steps.gate.outputs.enabled == 'true'
+        run: pnpm typecheck && pnpm test
+
+      - name: Build player table + app
+        if: steps.gate.outputs.enabled == 'true'
+        run: pnpm players && pnpm build
+
+      # First deploy also creates the D1 database (wrangler auto-provisioning by name).
+      - name: Deploy Worker
+        if: steps.gate.outputs.enabled == 'true'
+        working-directory: apps/api
+        run: pnpm exec wrangler deploy
+
+      - name: Apply database migrations
+        if: steps.gate.outputs.enabled == 'true'
+        working-directory: apps/api
+        run: pnpm exec wrangler d1 migrations apply football-mega --remote
+
+      # Owner's device-setup passphrase. Synced from the GitHub secret on every deploy (if set).
+      - name: Sync setup code
+        if: steps.gate.outputs.enabled == 'true' && env.SETUP_CODE != ''
+        working-directory: apps/api
+        run: printf '%s' "$SETUP_CODE" | pnpm exec wrangler secret put SETUP_CODE
+
+      # Generated once, inside Cloudflare, never printed or stored anywhere else.
+      # Never rotated automatically: changing it would make saved logins unreadable.
+      - name: Ensure encryption key exists
+        if: steps.gate.outputs.enabled == 'true'
+        working-directory: apps/api
+        run: |
+          if pnpm exec wrangler secret list --format json | grep -q '"CREDENTIALS_KEY"'; then
+            echo "CREDENTIALS_KEY already set"
+          else
+            openssl rand -base64 32 | pnpm exec wrangler secret put CREDENTIALS_KEY
+          fi

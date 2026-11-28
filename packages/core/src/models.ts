@@ -13,9 +13,13 @@ export type ProviderId = (typeof PROVIDER_IDS)[number];
 export const SPORTSBOOK_IDS = ["draftkings", "fanduel", "fanatics"] as const;
 export type SportsbookId = (typeof SPORTSBOOK_IDS)[number];
 
-/** A player, carrying whichever platform IDs we know. Used to join data across platforms. */
+/**
+ * A player, carrying whichever platform IDs we know. Used to join data across platforms.
+ * `name` is optional because some platforms (Sleeper) return only IDs in matchups;
+ * the app fills names from the shared player table (see apps/web/src/lib/players.ts).
+ */
 export interface PlayerRef {
-  name: string;
+  name?: string;
   position?: string;
   nflTeam?: string;
   ids: Partial<Record<ProviderId, string>>;
@@ -29,7 +33,8 @@ export interface FantasyLeague {
 }
 
 export interface RosterSlot {
-  player: PlayerRef;
+  /** null = empty starting slot (worth flagging to the user). */
+  player: PlayerRef | null;
   /** Lineup slot label as the platform names it, e.g. "QB", "FLEX", "BN". */
   slot: string;
   isStarter: boolean;

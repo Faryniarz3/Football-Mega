@@ -14,9 +14,9 @@
   "d1_databases": [
     {
       "binding": "DB",
+      // No database_id on purpose: wrangler creates "football-mega" on first deploy
+      // and finds it by name on later deploys (auto-provisioning).
       "database_name": "football-mega",
-      // Filled in during setup: `npx wrangler d1 create football-mega` prints this ID.
-      "database_id": "REPLACE_AFTER_D1_CREATE",
       "migrations_dir": "migrations",
     },
   ],

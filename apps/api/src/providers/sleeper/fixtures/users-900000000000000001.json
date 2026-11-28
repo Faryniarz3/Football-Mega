@@ -1,0 +1,68 @@
+[
+  {
+    "user_id": "101",
+    "display_name": "Manager 101",
+    "is_owner": false,
+    "metadata": {
+      "team_name": "Team 101"
+    }
+  },
+  {
+    "user_id": "109",
+    "display_name": "Manager 109",
+    "is_owner": false,
+    "metadata": {
+      "team_name": "Team 109"
+    }
+  },
+  {
+    "user_id": "100",
+    "display_name": "Manager 100",
+    "is_owner": true,
+    "metadata": {}
+  },
+  {
+    "user_id": "102",
+    "display_name": "Manager 102",
+    "is_owner": false,
+    "metadata": {}
+  },
+  {
+    "user_id": "103",
+    "display_name": "Manager 103",
+    "is_owner": false,
+    "metadata": {
+      "team_name": "Team 103"
+    }
+  },
+  {
+    "user_id": "104",
+    "display_name": "Manager 104",
+    "is_owner": false,
+    "metadata": {}
+  },
+  {
+    "user_id": "105",
+    "display_name": "Manager 105",
+    "is_owner": false,
+    "metadata": {}
+  },
+  {
+    "user_id": "106",
+    "display_name": "Manager 106",
+    "is_owner": false,
+    "metadata": {}
+  },
+  {
+    "user_id": "107",
+    "display_name": "Manager 107",
+    "is_owner": false,
+    "metadata": {}
+  },
+  {
+    "user_id": "108",
+    "display_name": "Manager 108",
+    "is_owner": false,
+    "metadata": {}
+  }
+]

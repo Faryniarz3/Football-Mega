@@ -91,3 +91,111 @@ nav button {
 nav button.active {
   color: var(--accent);
 }
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row.gap {
+  gap: 8px;
+}
+.row.gap input {
+  flex: 1;
+  min-width: 0;
+}
+.small {
+  font-size: 13px;
+}
+.score {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  text-align: left;
+  background: none;
+  color: var(--text);
+  padding: 4px 0;
+  font-weight: 400;
+}
+.score .team {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pts {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.pts.big {
+  font-size: 22px;
+  font-weight: 700;
+}
+.winning {
+  color: var(--accent);
+}
+.losing {
+  color: #f87171;
+}
+.warn {
+  color: #fbbf24;
+  margin: 0;
+  font-size: 14px;
+}
+.roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.roster li {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+.roster li.bench {
+  opacity: 0.6;
+}
+.roster li.empty {
+  color: #fbbf24;
+}
+.slot {
+  color: var(--muted);
+  font-size: 12px;
+  align-self: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+h3 {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+button.link {
+  background: none;
+  color: var(--accent);
+  padding: 4px 0;
+  font-weight: 500;
+}
+button.link.danger {
+  color: #f87171;
+}
+button:disabled {
+  opacity: 0.5;
+}
+.card.error {
+  border-color: #7f1d1d;
+}
+ul.plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

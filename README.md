@@ -28,17 +28,20 @@ pnpm build && pnpm dev:api              # app + API at http://localhost:8787
 ```
 
 `pnpm check` runs typecheck + tests + build (same as CI).
+`pnpm players` builds the player-name table. `SLEEPER_USERNAME=you pnpm test:live` checks real Sleeper.
 
-## First deploy (one time)
+## Deploy (GitHub Actions)
 
-```bash
-npx wrangler login
-npx wrangler d1 create football-mega      # copy the database_id into apps/api/wrangler.jsonc
-pnpm --filter @fm/api db:migrate:remote
-openssl rand -base64 32 | npx wrangler secret put CREDENTIALS_KEY --cwd apps/api
-pnpm deploy
-pnpm token:create owner iphone --remote
-```
+Every push to `main` deploys automatically once one repo secret exists:
+
+1. Cloudflare: create an API token from the **Edit Cloudflare Workers** template, plus **Account / D1 / Edit**.
+2. GitHub: Settings -> Secrets and variables -> Actions -> `CLOUDFLARE_API_TOKEN`.
+3. Push to `main` (or run the Deploy workflow manually). The first run creates the database,
+   applies migrations and generates the encryption key inside Cloudflare.
+4. GitHub secret `SETUP_CODE`: a passphrase of 16+ characters. Open the app on your phone ->
+   Settings -> enter it once. The device gets its own access token. No command line needed.
+
+The workflow also redeploys daily to refresh the player table.
 
 Open the `*.workers.dev` URL in Safari on iPhone -> Share -> **Add to Home Screen** -> Settings tab -> paste the token.
 
